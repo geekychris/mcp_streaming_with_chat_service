@@ -51,11 +51,11 @@ public class McpStreamingController implements McpOperationsApi, HealthApi {
     @Autowired
     private CommandSecurityProperties commandSecurity;
 
-    /** Requires a valid bearer token for execute_command; refuses with 403 if execution is disabled. */
-    private void authorizeCommandExecution(McpRequest request, String authorizationHeader) {
-        if (!"execute_command".equals(request.getOperation())) {
-            return;
-        }
+    /**
+     * Requires a valid bearer token for execute_command; refuses with 403 if execution is disabled.
+     * Called from the shared dispatch switches, so every route that can run a command passes through it.
+     */
+    private void authorizeCommandExecution(String authorizationHeader) {
         if (!commandSecurity.isCommandExecutionEnabled()) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Command execution is disabled");
         }
@@ -82,7 +82,7 @@ public class McpStreamingController implements McpOperationsApi, HealthApi {
             // Convert API model to internal model
             McpRequest request = convertApiRequestToInternal(apiRequest);
             logger.info("Received MCP request: operation={}, stream={}", request.getOperation(), request.isStream());
-            authorizeCommandExecution(request, exchange.getRequest().getHeaders().getFirst(HttpHeaders.AUTHORIZATION));
+            String authorization = exchange.getRequest().getHeaders().getFirst(HttpHeaders.AUTHORIZATION);
             
             try {
                 if (request.isStream()) {
@@ -93,9 +93,11 @@ public class McpStreamingController implements McpOperationsApi, HealthApi {
                     return Mono.just(ResponseEntity.ok(apiMessage));
                 } else {
                     // Handle non-streaming request
-                    return handleNonStreamingRequest(request)
+                    return handleNonStreamingRequest(request, authorization)
                         .map(msg -> ResponseEntity.ok(convertInternalToApiDetailedResponse(msg)));
                 }
+            } catch (ResponseStatusException e) {
+                throw e;
             } catch (Exception e) {
                 logger.error("Error handling MCP request", e);
                 McpError error = new McpError(
@@ -120,11 +122,11 @@ public class McpStreamingController implements McpOperationsApi, HealthApi {
             // Convert API model to internal model
             McpRequest request = convertApiRequestToInternal(apiRequest);
             logger.info("Received SSE streaming request: operation={}", request.getOperation());
-            authorizeCommandExecution(request, exchange.getRequest().getHeaders().getFirst(HttpHeaders.AUTHORIZATION));
+            String authorization = exchange.getRequest().getHeaders().getFirst(HttpHeaders.AUTHORIZATION);
             
             try {
                 // Create Server-Sent Event stream
-                Flux<ServerSentEvent<String>> eventStream = handleStreamingOperation(request)
+                Flux<ServerSentEvent<String>> eventStream = handleStreamingOperation(request, authorization)
                     .map(msg -> {
                         try {
                             Object apiMessage = convertInternalToApiDetailedResponse(msg);
@@ -175,6 +177,8 @@ public class McpStreamingController implements McpOperationsApi, HealthApi {
                     .header("Access-Control-Allow-Headers", "Cache-Control")
                     .body("SSE stream initiated"));
                     
+            } catch (ResponseStatusException e) {
+                throw e;
             } catch (Exception e) {
                 logger.error("Error handling SSE streaming request", e);
                 return Mono.just(ResponseEntity.badRequest().body(
@@ -191,13 +195,8 @@ public class McpStreamingController implements McpOperationsApi, HealthApi {
             @RequestBody McpRequest request,
             @RequestHeader(value = HttpHeaders.AUTHORIZATION, required = false) String authorization) {
         logger.info("Received SSE streaming request: operation={}", request.getOperation());
-        try {
-            authorizeCommandExecution(request, authorization);
-        } catch (ResponseStatusException e) {
-            return Flux.error(e);
-        }
         
-        return handleStreamingOperation(request)
+        return handleStreamingOperation(request, authorization)
             .map(msg -> {
                 try {
                     Object apiMessage = convertInternalToApiDetailedResponse(msg);
@@ -301,7 +300,7 @@ public class McpStreamingController implements McpOperationsApi, HealthApi {
     /**
      * Handles non-streaming MCP requests.
      */
-    private Mono<McpMessage> handleNonStreamingRequest(McpRequest request) {
+    private Mono<McpMessage> handleNonStreamingRequest(McpRequest request, String authorization) {
         return switch (request.getOperation()) {
             case "list_directory" -> {
                 String path = getStringParameter(request, "path", ".");
@@ -346,6 +345,7 @@ public class McpStreamingController implements McpOperationsApi, HealthApi {
                     .cast(McpMessage.class);
             }
             case "execute_command" -> {
+                authorizeCommandExecution(authorization);
                 String command = getStringParameter(request, "command");
                 String workingDir = getStringParameter(request, "working_directory", null);
                 int timeoutSeconds = getIntParameter(request, "timeout_seconds", 300);
@@ -365,7 +365,7 @@ public class McpStreamingController implements McpOperationsApi, HealthApi {
     /**
      * Handles streaming MCP requests.
      */
-    private Flux<McpMessage> handleStreamingOperation(McpRequest request) {
+    private Flux<McpMessage> handleStreamingOperation(McpRequest request, String authorization) {
         AtomicLong sequenceNumber = new AtomicLong(0);
         
         return switch (request.getOperation()) {
@@ -421,6 +421,7 @@ public class McpStreamingController implements McpOperationsApi, HealthApi {
                     )));
             }
             case "execute_command" -> {
+                authorizeCommandExecution(authorization);
                 String command = getStringParameter(request, "command");
                 String workingDir = getStringParameter(request, "working_directory", null);
                 boolean includeStderr = getBooleanParameter(request, "include_stderr", true);

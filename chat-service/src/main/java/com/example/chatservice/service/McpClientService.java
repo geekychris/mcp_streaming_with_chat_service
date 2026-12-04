@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpHeaders;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 import reactor.util.retry.Retry;
@@ -34,11 +35,15 @@ public class McpClientService {
             @Value("${chat.mcp.timeout-seconds}") int timeoutSeconds,
             @Value("${chat.mcp.max-retries}") int maxRetries,
             @Value("${chat.mcp.retry-delay-seconds}") int retryDelaySeconds,
+            @Value("${chat.mcp.auth-token:}") String authToken,
             HomeDirectoryService homeDirectoryService,
             MarkdownFormatterService markdownFormatterService) {
-        this.webClient = WebClient.builder()
-                .baseUrl(serviceUrl)
-                .build();
+        WebClient.Builder builder = WebClient.builder().baseUrl(serviceUrl);
+        if (authToken != null && !authToken.isBlank()) {
+            // Required by the MCP service for execute_command
+            builder.defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer " + authToken.trim());
+        }
+        this.webClient = builder.build();
         this.objectMapper = new ObjectMapper();
         this.timeoutSeconds = timeoutSeconds;
         this.maxRetries = maxRetries;

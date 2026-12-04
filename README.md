@@ -855,6 +855,7 @@ open http://localhost:3000
 **Want to extend it?** Check the [development guide](#development-guide) for adding new features.
 
 Welcome to the future of AI-powered system interaction! 🚀
+
 ## Command execution security (execute_command)
 
 `execute_command` is **disabled by default**. To enable it set a bearer token and call with `Authorization: Bearer <token>`:
@@ -865,5 +866,14 @@ Welcome to the future of AI-powered system interaction! 🚀
 | `MCP_ALLOWED_COMMANDS` | Comma-separated bare executable names allowed | `echo,pwd,date,uname,whoami,uptime,ls` |
 | `MCP_COMMAND_ROOT` | Directory commands are confined to | process working dir |
 | `SERVER_ADDRESS` | Bind address | `127.0.0.1` |
+
+The start scripts inherit the environment, so `export MCP_AUTH_TOKEN=<token>` before running
+`start-complete-stack.sh` / `start-service.sh` / `start-client.sh` configures the server, chat-service
+(`chat.mcp.auth-token`) and `McpTestClient` together. Clients send the token as `Authorization: Bearer <token>`: set `MCP_AUTH_TOKEN` (same value) for the chat-service and
+`McpTestClient` (`--token` option or `MCP_AUTH_TOKEN` env var).
+
+Allowlist entries must be plain tools. Never add interpreters or exec-capable tools (`sh`, `env`, `find`, `awk`, `git`,
+`python`, `xargs`, ...). Arguments that are absolute/`~` paths, contain `..`, or resolve (via symlinks) outside
+`MCP_COMMAND_ROOT` are refused.
 
 Commands are split on whitespace and exec'd directly (no shell), so `;`, `&&`, `|` are plain arguments.

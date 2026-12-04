@@ -29,9 +29,16 @@ public class McpTestClient {
     
     private final String baseUrl;
     private final HttpClient httpClient;
+    private final String authToken;
     
     public McpTestClient(String baseUrl) {
+        this(baseUrl, null);
+    }
+    
+    /** @param authToken bearer token for execute_command; blank or null sends no Authorization header */
+    public McpTestClient(String baseUrl, String authToken) {
         this.baseUrl = baseUrl;
+        this.authToken = authToken == null ? "" : authToken.trim();
         this.httpClient = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(10))
             .build();
@@ -45,7 +52,8 @@ public class McpTestClient {
             CommandLine cmd = parser.parse(options, args);
             
             String baseUrl = cmd.getOptionValue("url", DEFAULT_BASE_URL);
-            McpTestClient client = new McpTestClient(baseUrl);
+            String token = cmd.getOptionValue("token", System.getenv("MCP_AUTH_TOKEN"));
+            McpTestClient client = new McpTestClient(baseUrl, token);
             
             if (cmd.hasOption("interactive")) {
                 client.runInteractiveMode();
@@ -80,6 +88,7 @@ public class McpTestClient {
         options.addOption("s", "stream", false, "Use streaming mode");
         options.addOption("cmd", "command", true, "Command to execute");
         options.addOption("pattern", true, "Pattern for grep");
+        options.addOption(null, "token", true, "Bearer token for execute_command (default: env MCP_AUTH_TOKEN)");
         
         return options;
     }
@@ -386,6 +395,15 @@ public class McpTestClient {
         }
     }
     
+    private HttpRequest withAuth(HttpRequest request) {
+        if (authToken.isEmpty()) {
+            return request;
+        }
+        return HttpRequest.newBuilder(request, (name, value) -> true)
+            .header("Authorization", "Bearer " + authToken)
+            .build();
+    }
+    
     private void sendSingleRequest(McpRequest request) throws Exception {
         String requestJson = objectMapper.writeValueAsString(request);
         
@@ -395,7 +413,7 @@ public class McpTestClient {
             .POST(HttpRequest.BodyPublishers.ofString(requestJson))
             .build();
         
-        HttpResponse<String> response = httpClient.send(httpRequest, HttpResponse.BodyHandlers.ofString());
+        HttpResponse<String> response = httpClient.send(withAuth(httpRequest), HttpResponse.BodyHandlers.ofString());
         
         System.out.println("Response status: " + response.statusCode());
         System.out.println("Response body: " + formatJson(response.body()));
@@ -416,7 +434,7 @@ public class McpTestClient {
         System.out.println("SSE Streaming response:");
         
         try {
-            HttpResponse<String> response = httpClient.send(httpRequest, HttpResponse.BodyHandlers.ofString());
+            HttpResponse<String> response = httpClient.send(withAuth(httpRequest), HttpResponse.BodyHandlers.ofString());
             System.out.println("Response status: " + response.statusCode());
             
             if (response.statusCode() == 200) {

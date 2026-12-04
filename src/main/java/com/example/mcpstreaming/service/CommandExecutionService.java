@@ -1,9 +1,9 @@
 package com.example.mcpstreaming.service;
 
 import com.example.mcpstreaming.model.CommandResult.CommandExecution;
+import com.example.mcpstreaming.config.CommandSecurityProperties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import com.example.mcpstreaming.config.CommandSecurityProperties;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -190,6 +190,8 @@ public class CommandExecutionService {
 
     /**
      * Splits the command on whitespace and checks the executable against the allowlist.
+     * Allowlist entries must be plain, non-exec-capable tools (never interpreters or tools such as
+     * env, find, awk, git, python, sh, xargs, which can run arbitrary programs).
      * Shell metacharacters have no special meaning: they are passed as plain arguments.
      */
     private List<String> parseAndValidate(String command) {
@@ -202,15 +204,51 @@ public class CommandExecutionService {
                 || !security.getAllowedCommands().contains(executable)) {
             throw new CommandNotAllowedException("Command not allowed: " + executable);
         }
+        Path root = commandRoot();
+        for (String arg : argv.subList(1, argv.size())) {
+            checkArgumentConfined(arg, root);
+        }
         logger.info("Executing allowlisted command: {}", executable);
         return argv;
     }
 
-    private Path resolveWorkingDirectory(String workingDirectory) {
+    /**
+     * Refuses arguments that could point outside the confined root: absolute or home-relative paths,
+     * parent-directory segments (also inside {@code --opt=value}), and symlinks resolving outside the root.
+     */
+    private void checkArgumentConfined(String arg, Path root) {
+        String value = arg.contains("=") ? arg.substring(arg.indexOf('=') + 1) : arg;
+        for (String candidate : new String[] {arg, value}) {
+            if (candidate.startsWith("/") || candidate.startsWith("\\") || candidate.startsWith("~")
+                    || candidate.matches("^[A-Za-z]:.*")
+                    || List.of(candidate.split("[/\\\\]")).contains("..")) {
+                throw new CommandNotAllowedException("Argument refers to a path outside the allowed root: " + arg);
+            }
+        }
+        if (!arg.startsWith("-")) {
+            try {
+                Path resolved = root.resolve(arg);
+                if (Files.exists(resolved) && !resolved.toRealPath().startsWith(root)) {
+                    throw new CommandNotAllowedException("Argument resolves outside the allowed root: " + arg);
+                }
+            } catch (IOException | java.nio.file.InvalidPathException e) {
+                throw new CommandNotAllowedException("Invalid path argument: " + arg);
+            }
+        }
+    }
+
+    private Path commandRoot() {
         try {
             String rootSetting = security.getWorkingDirectoryRoot();
-            Path root = Paths.get(rootSetting.isEmpty() ? System.getProperty("user.dir") : rootSetting)
-                .toRealPath();
+            return Paths.get(rootSetting.isEmpty() ? System.getProperty("user.dir") : rootSetting).toRealPath();
+        } catch (IOException e) {
+            throw new CommandNotAllowedException("Working directory not available");
+        }
+    }
+
+    private Path resolveWorkingDirectory(String workingDirectory) {
+        try {
+            Path root = commandRoot();
             if (workingDirectory == null || workingDirectory.trim().isEmpty()) {
                 return root;
             }

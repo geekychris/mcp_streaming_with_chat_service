@@ -50,10 +50,6 @@ mcp:
     max-file-size-bytes: 10485760  # 10MB
     # Security settings
     security:
-      # Enable command validation
-      validate-commands: true
-      # Allow dangerous commands (for testing only)
-      allow-dangerous-commands: false
       # execute_command is DISABLED unless a bearer token is set (env MCP_AUTH_TOKEN).
       auth-token: ${MCP_AUTH_TOKEN:}
       # Bare executable names that may be run (exec'd directly, never via a shell).
