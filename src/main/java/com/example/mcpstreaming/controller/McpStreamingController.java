@@ -11,7 +11,13 @@ import com.example.mcpstreaming.service.GrepService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import com.example.mcpstreaming.config.CommandSecurityProperties;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.server.ResponseStatusException;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import org.springframework.http.MediaType;
 import org.springframework.http.codec.ServerSentEvent;
 import org.springframework.web.bind.annotation.*;
@@ -41,6 +47,26 @@ public class McpStreamingController implements McpOperationsApi, HealthApi {
     
     @Autowired
     private CommandExecutionService commandExecutionService;
+
+    @Autowired
+    private CommandSecurityProperties commandSecurity;
+
+    /** Requires a valid bearer token for execute_command; refuses with 403 if execution is disabled. */
+    private void authorizeCommandExecution(McpRequest request, String authorizationHeader) {
+        if (!"execute_command".equals(request.getOperation())) {
+            return;
+        }
+        if (!commandSecurity.isCommandExecutionEnabled()) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Command execution is disabled");
+        }
+        String prefix = "Bearer ";
+        if (authorizationHeader == null || !authorizationHeader.regionMatches(true, 0, prefix, 0, prefix.length())
+                || !MessageDigest.isEqual(
+                    authorizationHeader.substring(prefix.length()).trim().getBytes(StandardCharsets.UTF_8),
+                    commandSecurity.getAuthToken().getBytes(StandardCharsets.UTF_8))) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Valid bearer token required");
+        }
+    }
     
     private final ObjectMapper objectMapper = new ObjectMapper()
             .registerModule(new com.fasterxml.jackson.datatype.jsr310.JavaTimeModule())
@@ -56,6 +82,7 @@ public class McpStreamingController implements McpOperationsApi, HealthApi {
             // Convert API model to internal model
             McpRequest request = convertApiRequestToInternal(apiRequest);
             logger.info("Received MCP request: operation={}, stream={}", request.getOperation(), request.isStream());
+            authorizeCommandExecution(request, exchange.getRequest().getHeaders().getFirst(HttpHeaders.AUTHORIZATION));
             
             try {
                 if (request.isStream()) {
@@ -93,6 +120,7 @@ public class McpStreamingController implements McpOperationsApi, HealthApi {
             // Convert API model to internal model
             McpRequest request = convertApiRequestToInternal(apiRequest);
             logger.info("Received SSE streaming request: operation={}", request.getOperation());
+            authorizeCommandExecution(request, exchange.getRequest().getHeaders().getFirst(HttpHeaders.AUTHORIZATION));
             
             try {
                 // Create Server-Sent Event stream
@@ -159,8 +187,15 @@ public class McpStreamingController implements McpOperationsApi, HealthApi {
      * Alternative SSE streaming method that returns proper SSE events.
      */
     @PostMapping(value = "/api/mcp/sse-stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public Flux<ServerSentEvent<String>> streamMcpEventsSSE(@RequestBody McpRequest request) {
+    public Flux<ServerSentEvent<String>> streamMcpEventsSSE(
+            @RequestBody McpRequest request,
+            @RequestHeader(value = HttpHeaders.AUTHORIZATION, required = false) String authorization) {
         logger.info("Received SSE streaming request: operation={}", request.getOperation());
+        try {
+            authorizeCommandExecution(request, authorization);
+        } catch (ResponseStatusException e) {
+            return Flux.error(e);
+        }
         
         return handleStreamingOperation(request)
             .map(msg -> {

@@ -855,3 +855,15 @@ open http://localhost:3000
 **Want to extend it?** Check the [development guide](#development-guide) for adding new features.
 
 Welcome to the future of AI-powered system interaction! 🚀
+## Command execution security (execute_command)
+
+`execute_command` is **disabled by default**. To enable it set a bearer token and call with `Authorization: Bearer <token>`:
+
+| Env var | Purpose | Default |
+|---|---|---|
+| `MCP_AUTH_TOKEN` | Bearer token required for `execute_command` (blank = disabled, 403) | blank |
+| `MCP_ALLOWED_COMMANDS` | Comma-separated bare executable names allowed | `echo,pwd,date,uname,whoami,uptime,ls` |
+| `MCP_COMMAND_ROOT` | Directory commands are confined to | process working dir |
+| `SERVER_ADDRESS` | Bind address | `127.0.0.1` |
+
+Commands are split on whitespace and exec'd directly (no shell), so `;`, `&&`, `|` are plain arguments.
