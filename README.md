@@ -334,8 +334,8 @@ mcp:
     max-concurrent-streams: 10
     default-timeout-seconds: 300
     security:
-      validate-commands: true
-      allow-dangerous-commands: false
+      auth-token: ${MCP_AUTH_TOKEN:}          # blank = execute_command disabled
+      allowed-commands: ${MCP_ALLOWED_COMMANDS:echo,pwd,uname,whoami,uptime,ls}
 ```
 
 **Chat Service** (`chat-service/src/main/resources/application.yml`):
@@ -863,7 +863,7 @@ Welcome to the future of AI-powered system interaction! 🚀
 | Env var | Purpose | Default |
 |---|---|---|
 | `MCP_AUTH_TOKEN` | Bearer token required for `execute_command` (blank = disabled, 403) | blank |
-| `MCP_ALLOWED_COMMANDS` | Comma-separated bare executable names allowed | `echo,pwd,date,uname,whoami,uptime,ls` |
+| `MCP_ALLOWED_COMMANDS` | Comma-separated bare executable names allowed | `echo,pwd,uname,whoami,uptime,ls` |
 | `MCP_COMMAND_ROOT` | Directory commands are confined to | process working dir |
 | `SERVER_ADDRESS` | Bind address | `127.0.0.1` |
 
@@ -877,3 +877,6 @@ Allowlist entries must be plain tools. Never add interpreters or exec-capable to
 `MCP_COMMAND_ROOT` are refused.
 
 Commands are split on whitespace and exec'd directly (no shell), so `;`, `&&`, `|` are plain arguments.
+Limitations: quoted arguments are not supported (quotes are literal), and path confinement is checked before
+exec, so a symlink swapped in between check and use (TOCTOU) is not prevented. Keep every allowlist entry strictly
+read-only (e.g. not `date`, which can set the clock; not `ps`/`tasklist` unless you accept process disclosure).

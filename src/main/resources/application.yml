@@ -53,6 +53,6 @@ mcp:
       # execute_command is DISABLED unless a bearer token is set (env MCP_AUTH_TOKEN).
       auth-token: ${MCP_AUTH_TOKEN:}
       # Bare executable names that may be run (exec'd directly, never via a shell).
-      allowed-commands: ${MCP_ALLOWED_COMMANDS:echo,pwd,date,uname,whoami,uptime,ls}
+      allowed-commands: ${MCP_ALLOWED_COMMANDS:echo,pwd,uname,whoami,uptime,ls}
       # Commands are confined to this directory (default: process working directory).
       working-directory-root: ${MCP_COMMAND_ROOT:}

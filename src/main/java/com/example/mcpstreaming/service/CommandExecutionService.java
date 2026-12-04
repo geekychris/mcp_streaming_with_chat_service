@@ -178,6 +178,34 @@ public class CommandExecutionService {
     }
     
     /**
+     * Collects basic system info using allowlisted commands only (each exec'd directly, no shell).
+     * Commands that are not on the allowlist are refused like any other.
+     */
+    public Mono<CommandExecution> getSystemInfo() {
+        if (System.getProperty("os.name").toLowerCase().contains("win")) {
+            return executeCommand("systeminfo", null);
+        }
+        return executeCommand("uname -a", null)
+            .flatMap(u -> executeCommand("uptime", null).map(t -> combine("uname -a; uptime", u, t)));
+    }
+
+    /**
+     * Lists running processes. Requires {@code ps} (or {@code tasklist} on Windows) to be allowlisted.
+     */
+    public Mono<CommandExecution> listProcesses() {
+        if (System.getProperty("os.name").toLowerCase().contains("win")) {
+            return executeCommand("tasklist", null);
+        }
+        return executeCommand("ps aux", null);
+    }
+
+    private static CommandExecution combine(String label, CommandExecution a, CommandExecution b) {
+        return new CommandExecution(label, b.getExitCode() != 0 ? b.getExitCode() : a.getExitCode(),
+            a.getStdout() + "\n" + b.getStdout(), (a.getStderr() + "\n" + b.getStderr()).trim(),
+            a.getExecutionTimeMs() + b.getExecutionTimeMs());
+    }
+
+    /**
      * Builds a ProcessBuilder that execs the allowlisted executable directly with its arguments
      * (no shell is ever involved) inside a confined working directory.
      */
