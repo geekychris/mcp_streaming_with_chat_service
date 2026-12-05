@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.example.mcpstreaming.controller.McpStreamingControllerTest" time="6.627" tests="8" errors="0" skipped="0" failures="1">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="ANSI_X3.4-1968"/>
+    <property name="java.class.path" value="/home/dev/.m2/repository/org/apache/maven/surefire/surefire-api/3.1.2/surefire-api-3.1.2.jar:/home/dev/.m2/repository/org/apache/maven/surefire/surefire-booter/3.1.2/surefire-booter-3.1.2.jar:/home/dev/.m2/repository/org/apache/maven/surefire/surefire-extensions-spi/3.1.2/surefire-extensions-spi-3.1.2.jar:/home/dev/.m2/repository/org/apache/maven/surefire/surefire-logger-api/3.1.2/surefire-logger-api-3.1.2.jar:/home/dev/.m2/repository/org/apache/maven/surefire/surefire-shared-utils/3.1.2/surefire-shared-utils-3.1.2.jar:/workspace/mcp_streaming_with_chat_service/target/test-classes:/workspace/mcp_streaming_with_chat_service/target/classes:/home/dev/.m2/repository/org/springframework/boot/spring-boot-starter-webflux/3.3.13/spring-boot-starter-webflux-3.3.13.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-starter/3.3.13/spring-boot-starter-3.3.13.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot/3.3.13/spring-boot-3.3.13.jar:/home/dev/.m2/repository/org/springframework/spring-context/6.1.21/spring-context-6.1.21.jar:/home/dev/.m2/repository/org/springframework/spring-aop/6.1.21/spring-aop-6.1.21.jar:/home/dev/.m2/repository/org/springframework/spring-expression/6.1.21/spring-expression-6.1.21.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/3.3.13/spring-boot-autoconfigure-3.3.13.jar:/home/dev/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar:/home/dev/.m2/repository/org/yaml/snakeyaml/2.2/snakeyaml-2.2.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-starter-json/3.3.13/spring-boot-starter-json-3.3.13.jar:/home/dev/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.18.11/jackson-datatype-jdk8-2.18.11.jar:/home/dev/.m2/repository/com/fasterxml/jackson/module/jackson-module-parameter-names/2.18.11/jackson-module-parameter-names-2.18.11.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-starter-reactor-netty/3.3.13/spring-boot-starter-reactor-netty-3.3.13.jar:/home/dev/.m2/repository/io/projectreactor/netty/reactor-netty-http/1.1.31/reactor-netty-http-1.1.31.jar:/home/dev/.m2/repository/io/netty/netty-codec-http/4.1.137.Final/netty-codec-http-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-common/4.1.137.Final/netty-common-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-buffer/4.1.137.Final/netty-buffer-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-transport/4.1.137.Final/netty-transport-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-codec/4.1.137.Final/netty-codec-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-handler/4.1.137.Final/netty-handler-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-codec-http2/4.1.137.Final/netty-codec-http2-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-resolver-dns/4.1.137.Final/netty-resolver-dns-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-resolver/4.1.137.Final/netty-resolver-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-codec-dns/4.1.137.Final/netty-codec-dns-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-resolver-dns-native-macos/4.1.137.Final/netty-resolver-dns-native-macos-4.1.137.Final-osx-x86_64.jar:/home/dev/.m2/repository/io/netty/netty-resolver-dns-classes-macos/4.1.137.Final/netty-resolver-dns-classes-macos-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-transport-native-epoll/4.1.137.Final/netty-transport-native-epoll-4.1.137.Final-linux-x86_64.jar:/home/dev/.m2/repository/io/netty/netty-transport-native-unix-common/4.1.137.Final/netty-transport-native-unix-common-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-transport-classes-epoll/4.1.137.Final/netty-transport-classes-epoll-4.1.137.Final.jar:/home/dev/.m2/repository/io/projectreactor/netty/reactor-netty-core/1.1.31/reactor-netty-core-1.1.31.jar:/home/dev/.m2/repository/io/netty/netty-handler-proxy/4.1.137.Final/netty-handler-proxy-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-codec-socks/4.1.137.Final/netty-codec-socks-4.1.137.Final.jar:/home/dev/.m2/repository/org/springframework/spring-web/6.1.21/spring-web-6.1.21.jar:/home/dev/.m2/repository/org/springframework/spring-beans/6.1.21/spring-beans-6.1.21.jar:/home/dev/.m2/repository/org/springframework/spring-webflux/6.1.21/spring-webflux-6.1.21.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-starter-validation/3.3.13/spring-boot-starter-validation-3.3.13.jar:/home/dev/.m2/repository/org/apache/tomcat/embed/tomcat-embed-el/10.1.62/tomcat-embed-el-10.1.62.jar:/home/dev/.m2/repository/org/hibernate/validator/hibernate-validator/8.0.2.Final/hibernate-validator-8.0.2.Final.jar:/home/dev/.m2/repository/jakarta/validation/jakarta.validation-api/3.0.2/jakarta.validation-api-3.0.2.jar:/home/dev/.m2/repository/org/jboss/logging/jboss-logging/3.5.3.Final/jboss-logging-3.5.3.Final.jar:/home/dev/.m2/repository/com/fasterxml/classmate/1.7.0/classmate-1.7.0.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-starter-actuator/3.3.13/spring-boot-starter-actuator-3.3.13.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-actuator-autoconfigure/3.3.13/spring-boot-actuator-autoconfigure-3.3.13.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-actuator/3.3.13/spring-boot-actuator-3.3.13.jar:/home/dev/.m2/repository/io/micrometer/micrometer-observation/1.13.15/micrometer-observation-1.13.15.jar:/home/dev/.m2/repository/io/micrometer/micrometer-commons/1.13.15/micrometer-commons-1.13.15.jar:/home/dev/.m2/repository/io/micrometer/micrometer-jakarta9/1.13.15/micrometer-jakarta9-1.13.15.jar:/home/dev/.m2/repository/io/micrometer/micrometer-core/1.13.15/micrometer-core-1.13.15.jar:/home/dev/.m2/repository/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar:/home/dev/.m2/repository/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar:/home/dev/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.18.11/jackson-databind-2.18.11.jar:/home/dev/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.18.11/jackson-annotations-2.18.11.jar:/home/dev/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.18.11/jackson-core-2.18.11.jar:/home/dev/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.18.11/jackson-datatype-jsr310-2.18.11.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-starter-logging/3.3.13/spring-boot-starter-logging-3.3.13.jar:/home/dev/.m2/repository/ch/qos/logback/logback-classic/1.5.34/logback-classic-1.5.34.jar:/home/dev/.m2/repository/ch/qos/logback/logback-core/1.5.34/logback-core-1.5.34.jar:/home/dev/.m2/repository/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar:/home/dev/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.25.5/log4j-to-slf4j-2.25.5.jar:/home/dev/.m2/repository/org/apache/logging/log4j/log4j-api/2.25.5/log4j-api-2.25.5.jar:/home/dev/.m2/repository/org/slf4j/jul-to-slf4j/2.0.17/jul-to-slf4j-2.0.17.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-starter-test/3.3.13/spring-boot-starter-test-3.3.13.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-test/3.3.13/spring-boot-test-3.3.13.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/3.3.13/spring-boot-test-autoconfigure-3.3.13.jar:/home/dev/.m2/repository/com/jayway/jsonpath/json-path/2.9.0/json-path-2.9.0.jar:/home/dev/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.2/jakarta.xml.bind-api-4.0.2.jar:/home/dev/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.3/jakarta.activation-api-2.1.3.jar:/home/dev/.m2/repository/net/minidev/json-smart/2.5.2/json-smart-2.5.2.jar:/home/dev/.m2/repository/net/minidev/accessors-smart/2.5.2/accessors-smart-2.5.2.jar:/home/dev/.m2/repository/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar:/home/dev/.m2/repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar:/home/dev/.m2/repository/net/bytebuddy/byte-buddy/1.14.19/byte-buddy-1.14.19.jar:/home/dev/.m2/repository/org/awaitility/awaitility/4.2.2/awaitility-4.2.2.jar:/home/dev/.m2/repository/org/hamcrest/hamcrest/2.2/hamcrest-2.2.jar:/home/dev/.m2/repository/org/mockito/mockito-core/5.11.0/mockito-core-5.11.0.jar:/home/dev/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar:/home/dev/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/home/dev/.m2/repository/org/mockito/mockito-junit-jupiter/5.11.0/mockito-junit-jupiter-5.11.0.jar:/home/dev/.m2/repository/org/skyscreamer/jsonassert/1.5.3/jsonassert-1.5.3.jar:/home/dev/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar:/home/dev/.m2/repository/org/springframework/spring-core/6.1.21/spring-core-6.1.21.jar:/home/dev/.m2/repository/org/springframework/spring-jcl/6.1.21/spring-jcl-6.1.21.jar:/home/dev/.m2/repository/org/springframework/spring-test/6.1.21/spring-test-6.1.21.jar:/home/dev/.m2/repository/org/xmlunit/xmlunit-core/2.10.0/xmlunit-core-2.10.0.jar:/home/dev/.m2/repository/io/projectreactor/reactor-test/3.6.18/reactor-test-3.6.18.jar:/home/dev/.m2/repository/io/projectreactor/reactor-core/3.6.18/reactor-core-3.6.18.jar:/home/dev/.m2/repository/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar:/home/dev/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.5/junit-jupiter-5.10.5.jar:/home/dev/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.5/junit-jupiter-api-5.10.5.jar:/home/dev/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/dev/.m2/repository/org/junit/platform/junit-platform-commons/1.10.5/junit-platform-commons-1.10.5.jar:/home/dev/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/dev/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.5/junit-jupiter-params-5.10.5.jar:/home/dev/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.5/junit-jupiter-engine-5.10.5.jar:/home/dev/.m2/repository/org/junit/platform/junit-platform-engine/1.10.5/junit-platform-engine-1.10.5.jar:/home/dev/.m2/repository/commons-cli/commons-cli/1.6.0/commons-cli-1.6.0.jar:/home/dev/.m2/repository/org/springdoc/springdoc-openapi-starter-webflux-ui/2.2.0/springdoc-openapi-starter-webflux-ui-2.2.0.jar:/home/dev/.m2/repository/org/springdoc/springdoc-openapi-starter-webflux-api/2.2.0/springdoc-openapi-starter-webflux-api-2.2.0.jar:/home/dev/.m2/repository/org/springdoc/springdoc-openapi-starter-common/2.2.0/springdoc-openapi-starter-common-2.2.0.jar:/home/dev/.m2/repository/io/swagger/core/v3/swagger-core-jakarta/2.2.15/swagger-core-jakarta-2.2.15.jar:/home/dev/.m2/repository/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/home/dev/.m2/repository/io/swagger/core/v3/swagger-annotations-jakarta/2.2.15/swagger-annotations-jakarta-2.2.15.jar:/home/dev/.m2/repository/io/swagger/core/v3/swagger-models-jakarta/2.2.15/swagger-models-jakarta-2.2.15.jar:/home/dev/.m2/repository/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.18.11/jackson-dataformat-yaml-2.18.11.jar:/home/dev/.m2/repository/org/webjars/swagger-ui/5.2.0/swagger-ui-5.2.0.jar:/home/dev/.m2/repository/io/swagger/core/v3/swagger-annotations/2.2.15/swagger-annotations-2.2.15.jar:/home/dev/.m2/repository/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/home/dev/.m2/repository/org/openapitools/jackson-databind-nullable/0.2.6/jackson-databind-nullable-0.2.6.jar:/home/dev/.m2/repository/org/apache/maven/surefire/surefire-junit-platform/3.1.2/surefire-junit-platform-3.1.2.jar:/home/dev/.m2/repository/org/apache/maven/surefire/common-java5/3.1.2/common-java5-3.1.2.jar:/home/dev/.m2/repository/org/junit/platform/junit-platform-launcher/1.10.5/junit-platform-launcher-1.10.5.jar"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Etc/UTC"/>
+    <property name="org.jboss.logging.provider" value="slf4j"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="/usr/lib/jvm/temurin-21-jdk-amd64/lib"/>
+    <property name="sun.java.command" value="org.apache.maven.surefire.booter.ForkedBooter /workspace/mcp_streaming_with_chat_service/target/surefire 2026-12-05T06-37-54_286-jvmRun1 surefire-20261205063754379_1tmp surefire_0-20261205063754379_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/workspace/mcp_streaming_with_chat_service/target/test-classes:/workspace/mcp_streaming_with_chat_service/target/classes:/home/dev/.m2/repository/org/springframework/boot/spring-boot-starter-webflux/3.3.13/spring-boot-starter-webflux-3.3.13.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-starter/3.3.13/spring-boot-starter-3.3.13.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot/3.3.13/spring-boot-3.3.13.jar:/home/dev/.m2/repository/org/springframework/spring-context/6.1.21/spring-context-6.1.21.jar:/home/dev/.m2/repository/org/springframework/spring-aop/6.1.21/spring-aop-6.1.21.jar:/home/dev/.m2/repository/org/springframework/spring-expression/6.1.21/spring-expression-6.1.21.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/3.3.13/spring-boot-autoconfigure-3.3.13.jar:/home/dev/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar:/home/dev/.m2/repository/org/yaml/snakeyaml/2.2/snakeyaml-2.2.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-starter-json/3.3.13/spring-boot-starter-json-3.3.13.jar:/home/dev/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.18.11/jackson-datatype-jdk8-2.18.11.jar:/home/dev/.m2/repository/com/fasterxml/jackson/module/jackson-module-parameter-names/2.18.11/jackson-module-parameter-names-2.18.11.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-starter-reactor-netty/3.3.13/spring-boot-starter-reactor-netty-3.3.13.jar:/home/dev/.m2/repository/io/projectreactor/netty/reactor-netty-http/1.1.31/reactor-netty-http-1.1.31.jar:/home/dev/.m2/repository/io/netty/netty-codec-http/4.1.137.Final/netty-codec-http-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-common/4.1.137.Final/netty-common-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-buffer/4.1.137.Final/netty-buffer-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-transport/4.1.137.Final/netty-transport-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-codec/4.1.137.Final/netty-codec-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-handler/4.1.137.Final/netty-handler-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-codec-http2/4.1.137.Final/netty-codec-http2-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-resolver-dns/4.1.137.Final/netty-resolver-dns-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-resolver/4.1.137.Final/netty-resolver-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-codec-dns/4.1.137.Final/netty-codec-dns-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-resolver-dns-native-macos/4.1.137.Final/netty-resolver-dns-native-macos-4.1.137.Final-osx-x86_64.jar:/home/dev/.m2/repository/io/netty/netty-resolver-dns-classes-macos/4.1.137.Final/netty-resolver-dns-classes-macos-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-transport-native-epoll/4.1.137.Final/netty-transport-native-epoll-4.1.137.Final-linux-x86_64.jar:/home/dev/.m2/repository/io/netty/netty-transport-native-unix-common/4.1.137.Final/netty-transport-native-unix-common-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-transport-classes-epoll/4.1.137.Final/netty-transport-classes-epoll-4.1.137.Final.jar:/home/dev/.m2/repository/io/projectreactor/netty/reactor-netty-core/1.1.31/reactor-netty-core-1.1.31.jar:/home/dev/.m2/repository/io/netty/netty-handler-proxy/4.1.137.Final/netty-handler-proxy-4.1.137.Final.jar:/home/dev/.m2/repository/io/netty/netty-codec-socks/4.1.137.Final/netty-codec-socks-4.1.137.Final.jar:/home/dev/.m2/repository/org/springframework/spring-web/6.1.21/spring-web-6.1.21.jar:/home/dev/.m2/repository/org/springframework/spring-beans/6.1.21/spring-beans-6.1.21.jar:/home/dev/.m2/repository/org/springframework/spring-webflux/6.1.21/spring-webflux-6.1.21.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-starter-validation/3.3.13/spring-boot-starter-validation-3.3.13.jar:/home/dev/.m2/repository/org/apache/tomcat/embed/tomcat-embed-el/10.1.62/tomcat-embed-el-10.1.62.jar:/home/dev/.m2/repository/org/hibernate/validator/hibernate-validator/8.0.2.Final/hibernate-validator-8.0.2.Final.jar:/home/dev/.m2/repository/jakarta/validation/jakarta.validation-api/3.0.2/jakarta.validation-api-3.0.2.jar:/home/dev/.m2/repository/org/jboss/logging/jboss-logging/3.5.3.Final/jboss-logging-3.5.3.Final.jar:/home/dev/.m2/repository/com/fasterxml/classmate/1.7.0/classmate-1.7.0.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-starter-actuator/3.3.13/spring-boot-starter-actuator-3.3.13.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-actuator-autoconfigure/3.3.13/spring-boot-actuator-autoconfigure-3.3.13.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-actuator/3.3.13/spring-boot-actuator-3.3.13.jar:/home/dev/.m2/repository/io/micrometer/micrometer-observation/1.13.15/micrometer-observation-1.13.15.jar:/home/dev/.m2/repository/io/micrometer/micrometer-commons/1.13.15/micrometer-commons-1.13.15.jar:/home/dev/.m2/repository/io/micrometer/micrometer-jakarta9/1.13.15/micrometer-jakarta9-1.13.15.jar:/home/dev/.m2/repository/io/micrometer/micrometer-core/1.13.15/micrometer-core-1.13.15.jar:/home/dev/.m2/repository/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar:/home/dev/.m2/repository/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar:/home/dev/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.18.11/jackson-databind-2.18.11.jar:/home/dev/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.18.11/jackson-annotations-2.18.11.jar:/home/dev/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.18.11/jackson-core-2.18.11.jar:/home/dev/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.18.11/jackson-datatype-jsr310-2.18.11.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-starter-logging/3.3.13/spring-boot-starter-logging-3.3.13.jar:/home/dev/.m2/repository/ch/qos/logback/logback-classic/1.5.34/logback-classic-1.5.34.jar:/home/dev/.m2/repository/ch/qos/logback/logback-core/1.5.34/logback-core-1.5.34.jar:/home/dev/.m2/repository/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar:/home/dev/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.25.5/log4j-to-slf4j-2.25.5.jar:/home/dev/.m2/repository/org/apache/logging/log4j/log4j-api/2.25.5/log4j-api-2.25.5.jar:/home/dev/.m2/repository/org/slf4j/jul-to-slf4j/2.0.17/jul-to-slf4j-2.0.17.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-starter-test/3.3.13/spring-boot-starter-test-3.3.13.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-test/3.3.13/spring-boot-test-3.3.13.jar:/home/dev/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/3.3.13/spring-boot-test-autoconfigure-3.3.13.jar:/home/dev/.m2/repository/com/jayway/jsonpath/json-path/2.9.0/json-path-2.9.0.jar:/home/dev/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.2/jakarta.xml.bind-api-4.0.2.jar:/home/dev/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.3/jakarta.activation-api-2.1.3.jar:/home/dev/.m2/repository/net/minidev/json-smart/2.5.2/json-smart-2.5.2.jar:/home/dev/.m2/repository/net/minidev/accessors-smart/2.5.2/accessors-smart-2.5.2.jar:/home/dev/.m2/repository/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar:/home/dev/.m2/repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar:/home/dev/.m2/repository/net/bytebuddy/byte-buddy/1.14.19/byte-buddy-1.14.19.jar:/home/dev/.m2/repository/org/awaitility/awaitility/4.2.2/awaitility-4.2.2.jar:/home/dev/.m2/repository/org/hamcrest/hamcrest/2.2/hamcrest-2.2.jar:/home/dev/.m2/repository/org/mockito/mockito-core/5.11.0/mockito-core-5.11.0.jar:/home/dev/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar:/home/dev/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/home/dev/.m2/repository/org/mockito/mockito-junit-jupiter/5.11.0/mockito-junit-jupiter-5.11.0.jar:/home/dev/.m2/repository/org/skyscreamer/jsonassert/1.5.3/jsonassert-1.5.3.jar:/home/dev/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar:/home/dev/.m2/repository/org/springframework/spring-core/6.1.21/spring-core-6.1.21.jar:/home/dev/.m2/repository/org/springframework/spring-jcl/6.1.21/spring-jcl-6.1.21.jar:/home/dev/.m2/repository/org/springframework/spring-test/6.1.21/spring-test-6.1.21.jar:/home/dev/.m2/repository/org/xmlunit/xmlunit-core/2.10.0/xmlunit-core-2.10.0.jar:/home/dev/.m2/repository/io/projectreactor/reactor-test/3.6.18/reactor-test-3.6.18.jar:/home/dev/.m2/repository/io/projectreactor/reactor-core/3.6.18/reactor-core-3.6.18.jar:/home/dev/.m2/repository/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar:/home/dev/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.5/junit-jupiter-5.10.5.jar:/home/dev/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.5/junit-jupiter-api-5.10.5.jar:/home/dev/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/dev/.m2/repository/org/junit/platform/junit-platform-commons/1.10.5/junit-platform-commons-1.10.5.jar:/home/dev/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/dev/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.5/junit-jupiter-params-5.10.5.jar:/home/dev/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.5/junit-jupiter-engine-5.10.5.jar:/home/dev/.m2/repository/org/junit/platform/junit-platform-engine/1.10.5/junit-platform-engine-1.10.5.jar:/home/dev/.m2/repository/commons-cli/commons-cli/1.6.0/commons-cli-1.6.0.jar:/home/dev/.m2/repository/org/springdoc/springdoc-openapi-starter-webflux-ui/2.2.0/springdoc-openapi-starter-webflux-ui-2.2.0.jar:/home/dev/.m2/repository/org/springdoc/springdoc-openapi-starter-webflux-api/2.2.0/springdoc-openapi-starter-webflux-api-2.2.0.jar:/home/dev/.m2/repository/org/springdoc/springdoc-openapi-starter-common/2.2.0/springdoc-openapi-starter-common-2.2.0.jar:/home/dev/.m2/repository/io/swagger/core/v3/swagger-core-jakarta/2.2.15/swagger-core-jakarta-2.2.15.jar:/home/dev/.m2/repository/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/home/dev/.m2/repository/io/swagger/core/v3/swagger-annotations-jakarta/2.2.15/swagger-annotations-jakarta-2.2.15.jar:/home/dev/.m2/repository/io/swagger/core/v3/swagger-models-jakarta/2.2.15/swagger-models-jakarta-2.2.15.jar:/home/dev/.m2/repository/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.18.11/jackson-dataformat-yaml-2.18.11.jar:/home/dev/.m2/repository/org/webjars/swagger-ui/5.2.0/swagger-ui-5.2.0.jar:/home/dev/.m2/repository/io/swagger/core/v3/swagger-annotations/2.2.15/swagger-annotations-2.2.15.jar:/home/dev/.m2/repository/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2.jar:/home/dev/.m2/repository/org/openapitools/jackson-databind-nullable/0.2.6/jackson-databind-nullable-0.2.6.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/home/dev"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="/usr/lib/jvm/temurin-21-jdk-amd64"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/workspace/mcp_streaming_with_chat_service"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="FILE_LOG_CHARSET" value="UTF-8"/>
+    <property name="java.awt.headless" value="true"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.13.1+2-LTS"/>
+    <property name="user.name" value="dev"/>
+    <property name="stdout.encoding" value="ANSI_X3.4-1968"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="7.0.0-43-generic"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-21.0.13.1+2"/>
+    <property name="localRepository" value="/home/dev/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="21.0.13.1"/>
+    <property name="user.dir" value="/workspace/mcp_streaming_with_chat_service"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="PID" value="7234"/>
+    <property name="CONSOLE_LOG_CHARSET" value="UTF-8"/>
+    <property name="native.encoding" value="ANSI_X3.4-1968"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="ANSI_X3.4-1968"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="21.0.13.1+2-LTS"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="65.0"/>
+    <property name="CONSOLE_LOG_PATTERN" value="%d{yyyy-MM-dd HH:mm:ss} - %msg%n"/>
+    <property name="LOGGED_APPLICATION_NAME" value="[mcp-streaming-service] "/>
+  </properties>
+  <testcase name="testMissingParameter" classname="com.example.mcpstreaming.controller.McpStreamingControllerTest" time="1.969">
+    <system-out><![CDATA[06:37:56.297 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.mcpstreaming.controller.McpStreamingControllerTest]: McpStreamingControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+06:37:56.542 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.mcpstreaming.McpStreamingApplication for test class com.example.mcpstreaming.controller.McpStreamingControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.3.13)
+
+2026-12-05 06:37:57 - Starting McpStreamingControllerTest using Java 21.0.13.1 with PID 7234 (started by dev in /workspace/mcp_streaming_with_chat_service)
+2026-12-05 06:37:57 - No active profile set, falling back to 1 default profile: "default"
+2026-12-05 06:37:59 - Exposing 3 endpoints beneath base path '/actuator'
+2026-12-05 06:38:00 - Netty started on port 42131 (http)
+2026-12-05 06:38:00 - Started McpStreamingControllerTest in 3.729 seconds (process running for 6.06)
+2026-12-05 06:38:02 - Received MCP request: operation=read_file, stream=false
+2026-12-05 06:38:02 - Error handling MCP request
+java.lang.RuntimeException: Missing required parameter: path
+	at com.example.mcpstreaming.controller.McpStreamingController.getStringParameter(McpStreamingController.java:454)
+	at com.example.mcpstreaming.controller.McpStreamingController.handleNonStreamingRequest(McpStreamingController.java:312)
+	at com.example.mcpstreaming.controller.McpStreamingController.lambda$handleRequest$1(McpStreamingController.java:96)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:132)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onNext(FluxPeek.java:200)
+	at reactor.core.publisher.FluxSwitchIfEmpty$SwitchIfEmptySubscriber.onNext(FluxSwitchIfEmpty.java:74)
+	at reactor.core.publisher.FluxOnErrorResume$ResumeSubscriber.onNext(FluxOnErrorResume.java:79)
+	at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:158)
+	at reactor.core.publisher.FluxContextWrite$ContextWriteSubscriber.onNext(FluxContextWrite.java:107)
+	at reactor.core.publisher.FluxMapFuseable$MapFuseableConditionalSubscriber.onNext(FluxMapFuseable.java:299)
+	at reactor.core.publisher.FluxFilterFuseable$FilterFuseableConditionalSubscriber.onNext(FluxFilterFuseable.java:337)
+	at reactor.core.publisher.Operators$BaseFluxToMonoOperator.completePossiblyEmpty(Operators.java:2096)
+	at reactor.core.publisher.MonoCollect$CollectSubscriber.onComplete(MonoCollect.java:145)
+	at reactor.core.publisher.FluxMap$MapSubscriber.onComplete(FluxMap.java:144)
+	at reactor.core.publisher.FluxPeek$PeekSubscriber.onComplete(FluxPeek.java:260)
+	at reactor.core.publisher.FluxMap$MapSubscriber.onComplete(FluxMap.java:144)
+	at reactor.netty.channel.FluxReceive.onInboundComplete(FluxReceive.java:413)
+	at reactor.netty.channel.ChannelOperations.onInboundComplete(ChannelOperations.java:455)
+	at reactor.netty.http.server.HttpServerOperations.handleLastHttpContent(HttpServerOperations.java:898)
+	at reactor.netty.http.server.HttpServerOperations.onInboundNext(HttpServerOperations.java:807)
+	at reactor.netty.channel.ChannelOperationsHandler.channelRead(ChannelOperationsHandler.java:115)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at reactor.netty.http.server.HttpTrafficHandler.channelRead(HttpTrafficHandler.java:311)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:442)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.channel.CombinedChannelDuplexHandler$DelegatingChannelHandlerContext.fireChannelRead(CombinedChannelDuplexHandler.java:436)
+	at io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:361)
+	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:325)
+	at io.netty.channel.CombinedChannelDuplexHandler.channelRead(CombinedChannelDuplexHandler.java:251)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:442)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1357)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:440)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:868)
+	at io.netty.channel.epoll.AbstractEpollStreamChannel$EpollStreamUnsafe.epollInReady(AbstractEpollStreamChannel.java:805)
+	at io.netty.channel.epoll.EpollEventLoop.processReady(EpollEventLoop.java:501)
+	at io.netty.channel.epoll.EpollEventLoop.run(EpollEventLoop.java:399)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:1007)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+]]></system-out>
+    <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (/home/dev/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+  </testcase>
+  <testcase name="testHealthEndpoint" classname="com.example.mcpstreaming.controller.McpStreamingControllerTest" time="0.016"/>
+  <testcase name="testExecuteCommandRequest" classname="com.example.mcpstreaming.controller.McpStreamingControllerTest" time="0.061">
+    <system-out><![CDATA[2026-12-05 06:38:02 - Received MCP request: operation=execute_command, stream=false
+2026-12-05 06:38:02 - Executing allowlisted command: echo
+]]></system-out>
+  </testcase>
+  <testcase name="testInvalidOperation" classname="com.example.mcpstreaming.controller.McpStreamingControllerTest" time="0.014">
+    <system-out><![CDATA[2026-12-05 06:38:02 - Received MCP request: operation=invalid_operation, stream=false
+]]></system-out>
+  </testcase>
+  <testcase name="testGrepRequest" classname="com.example.mcpstreaming.controller.McpStreamingControllerTest" time="0.029">
+    <system-out><![CDATA[2026-12-05 06:38:02 - Received MCP request: operation=grep, stream=false
+]]></system-out>
+  </testcase>
+  <testcase name="testStreamingRequest" classname="com.example.mcpstreaming.controller.McpStreamingControllerTest" time="0.063">
+    <failure message="Response header &apos;Content-Type&apos; expected:&lt;application/x-ndjson&gt; but was:&lt;text/event-stream;charset=UTF-8&gt;" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: Response header 'Content-Type' expected:<application/x-ndjson> but was:<text/event-stream;charset=UTF-8>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.reactive.server.HeaderAssertions.lambda$assertHeader$12(HeaderAssertions.java:320)
+	at org.springframework.test.web.reactive.server.ExchangeResult.assertWithDiagnostics(ExchangeResult.java:232)
+	at org.springframework.test.web.reactive.server.HeaderAssertions.assertHeader(HeaderAssertions.java:318)
+	at org.springframework.test.web.reactive.server.HeaderAssertions.contentType(HeaderAssertions.java:258)
+	at org.springframework.test.web.reactive.server.HeaderAssertions.contentType(HeaderAssertions.java:265)
+	at com.example.mcpstreaming.controller.McpStreamingControllerTest.testStreamingRequest(McpStreamingControllerTest.java:121)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+    <system-out><![CDATA[2026-12-05 06:38:02 - Received SSE streaming request: operation=list_directory
+2026-12-05 06:38:02 - Request details for assertion failure:
+
+> POST http://localhost:42131/api/mcp/stream
+> accept-encoding: [gzip]
+> user-agent: [ReactorNetty/1.1.31]
+> host: [localhost:42131]
+> accept: [*/*]
+> WebTestClient-Request-Id: [5]
+> Content-Type: [application/json]
+> Content-Length: [195]
+
+{"type":"request","id":"086217eb-8f8e-4067-8017-8ecfc269cfd3","timestamp":"2026-12-05T06:38:02.636561788Z","version":"1.0","operation":"list_directory","parameters":{"path":"/tmp"},"stream":true}
+
+< 200 OK OK
+< transfer-encoding: [chunked]
+< Cache-Control: [no-cache]
+< Connection: [keep-alive]
+< Access-Control-Allow-Origin: [*]
+< Access-Control-Allow-Headers: [Cache-Control]
+< Content-Type: [text/event-stream;charset=UTF-8]
+
+data:SSE stream initiated
+
+
+
+]]></system-out>
+  </testcase>
+  <testcase name="testListDirectoryRequest" classname="com.example.mcpstreaming.controller.McpStreamingControllerTest" time="0.035">
+    <system-out><![CDATA[2026-12-05 06:38:02 - Received MCP request: operation=list_directory, stream=false
+]]></system-out>
+  </testcase>
+  <testcase name="testListOperations" classname="com.example.mcpstreaming.controller.McpStreamingControllerTest" time="0.026"/>
+</testsuite>

@@ -1,0 +1,11 @@
+src/main/java/com/example/mcpstreaming/api/ApiUtil.java
+src/main/java/com/example/mcpstreaming/api/HealthApi.java
+src/main/java/com/example/mcpstreaming/api/McpOperationsApi.java
+src/main/java/com/example/mcpstreaming/api/model/HealthResponse.java
+src/main/java/com/example/mcpstreaming/api/model/ListOperations200Response.java
+src/main/java/com/example/mcpstreaming/api/model/McpError.java
+src/main/java/com/example/mcpstreaming/api/model/McpMessage.java
+src/main/java/com/example/mcpstreaming/api/model/McpRequest.java
+src/main/java/com/example/mcpstreaming/api/model/McpResponse.java
+src/main/java/com/example/mcpstreaming/api/model/McpStreamChunk.java
+src/main/java/com/example/mcpstreaming/api/model/OperationInfo.java
