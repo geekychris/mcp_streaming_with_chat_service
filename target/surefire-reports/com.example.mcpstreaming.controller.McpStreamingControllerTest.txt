@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.example.mcpstreaming.controller.McpStreamingControllerTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.664 s -- in com.example.mcpstreaming.controller.McpStreamingControllerTest

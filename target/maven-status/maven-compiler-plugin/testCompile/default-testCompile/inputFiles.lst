@@ -1,0 +1,5 @@
+/workspace/mcp_streaming_with_chat_service/src/test/java/com/example/mcpstreaming/controller/CommandExecutionSecurityTest.java
+/workspace/mcp_streaming_with_chat_service/src/test/java/com/example/mcpstreaming/controller/DefaultAllowlistTest.java
+/workspace/mcp_streaming_with_chat_service/src/test/java/com/example/mcpstreaming/controller/McpStreamingControllerTest.java
+/workspace/mcp_streaming_with_chat_service/src/test/java/com/example/mcpstreaming/service/FileOperationServiceTest.java
+/workspace/mcp_streaming_with_chat_service/src/test/java/com/example/mcpstreaming/controller/CommandAllowlistTest.java
