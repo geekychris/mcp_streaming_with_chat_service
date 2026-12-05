@@ -1,0 +1,18 @@
+-------------------------------------------------------------------------------
+Test set: com.example.mcpstreaming.controller.McpStreamingControllerTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 7.127 s <<< FAILURE! -- in com.example.mcpstreaming.controller.McpStreamingControllerTest
+com.example.mcpstreaming.controller.McpStreamingControllerTest.testStreamingRequest -- Time elapsed: 0.050 s <<< FAILURE!
+java.lang.AssertionError: Response header 'Content-Type' expected:<application/x-ndjson> but was:<text/event-stream;charset=UTF-8>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.reactive.server.HeaderAssertions.lambda$assertHeader$12(HeaderAssertions.java:320)
+	at org.springframework.test.web.reactive.server.ExchangeResult.assertWithDiagnostics(ExchangeResult.java:222)
+	at org.springframework.test.web.reactive.server.HeaderAssertions.assertHeader(HeaderAssertions.java:318)
+	at org.springframework.test.web.reactive.server.HeaderAssertions.contentType(HeaderAssertions.java:258)
+	at org.springframework.test.web.reactive.server.HeaderAssertions.contentType(HeaderAssertions.java:265)
+	at com.example.mcpstreaming.controller.McpStreamingControllerTest.testStreamingRequest(McpStreamingControllerTest.java:117)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
