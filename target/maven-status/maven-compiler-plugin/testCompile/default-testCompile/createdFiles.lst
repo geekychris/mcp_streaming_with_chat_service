@@ -1,0 +1,6 @@
+com/example/mcpstreaming/service/FileOperationServiceTest.class
+com/example/mcpstreaming/VulnerableDependencyVersionTest.class
+com/example/mcpstreaming/controller/McpStreamingControllerTest.class
+com/example/mcpstreaming/controller/CommandAllowlistTest.class
+com/example/mcpstreaming/controller/DefaultAllowlistTest.class
+com/example/mcpstreaming/controller/CommandExecutionSecurityTest.class
