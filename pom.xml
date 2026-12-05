@@ -96,13 +96,6 @@
             <artifactId>commons-cli</artifactId>
             <version>1.6.0</version>
         </dependency>
-
-        <!-- Apache Commons for file operations -->
-        <dependency>
-            <groupId>org.apache.commons</groupId>
-            <artifactId>commons-io</artifactId>
-            <version>1.3.2</version>
-        </dependency>
         
         <!-- OpenAPI and Swagger Dependencies -->
         <dependency>
