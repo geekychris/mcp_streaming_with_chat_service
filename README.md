@@ -533,7 +533,7 @@ Content-Type: application/json
 ```http
 POST /api/mcp/stream
 Content-Type: application/json
-Accept: application/x-ndjson
+Accept: text/event-stream
 
 {
   "operation": "read_file",
