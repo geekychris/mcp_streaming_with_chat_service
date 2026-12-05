@@ -315,8 +315,8 @@ mcp:
     max-concurrent-streams: 10
     default-timeout-seconds: 300
     security:
-      validate-commands: true
-      allow-dangerous-commands: false
+      auth-token: ${MCP_AUTH_TOKEN:}          # blank = execute_command disabled
+      allowed-commands: ${MCP_ALLOWED_COMMANDS:echo,pwd,uname,whoami,uptime,ls}
 ```
 
 ### Chat Service Configuration

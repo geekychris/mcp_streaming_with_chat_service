@@ -9,7 +9,10 @@ import org.springframework.test.web.reactive.server.WebTestClient;
 
 import java.util.Map;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
+    "mcp.streaming.security.auth-token=test-token",
+    "mcp.streaming.security.allowed-commands=echo"
+})
 class McpStreamingControllerTest {
     
     @Autowired
@@ -95,6 +98,7 @@ class McpStreamingControllerTest {
         
         webTestClient.post()
             .uri("/api/mcp/request")
+            .header("Authorization", "Bearer test-token")
             .contentType(MediaType.APPLICATION_JSON)
             .bodyValue(request)
             .exchange()

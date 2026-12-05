@@ -81,6 +81,8 @@ chat:
     # Retry configuration
     max-retries: 3
     retry-delay-seconds: 1
+    # Bearer token sent to the MCP service (needed for execute_command). Blank = no header.
+    auth-token: ${MCP_AUTH_TOKEN:}
 
   # Tool calling configuration
   tools:

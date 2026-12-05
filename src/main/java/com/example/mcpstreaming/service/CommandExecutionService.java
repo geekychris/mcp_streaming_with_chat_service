@@ -1,6 +1,7 @@
 package com.example.mcpstreaming.service;
 
 import com.example.mcpstreaming.model.CommandResult.CommandExecution;
+import com.example.mcpstreaming.config.CommandSecurityProperties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -8,10 +9,14 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.io.BufferedReader;
-import java.io.IOException;
 import java.io.InputStreamReader;
 import java.time.Duration;
-import java.util.Arrays;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -24,17 +29,17 @@ public class CommandExecutionService {
     
     private static final Logger logger = LoggerFactory.getLogger(CommandExecutionService.class);
     private static final Duration DEFAULT_TIMEOUT = Duration.ofMinutes(5);
-    private static final List<String> DANGEROUS_COMMANDS = Arrays.asList(
-        "rm", "rmdir", "del", "format", "fdisk", "mkfs", "dd", "shutdown", "reboot", "halt"
-    );
-    
+    private final CommandSecurityProperties security;
+
+    public CommandExecutionService(CommandSecurityProperties security) {
+        this.security = security;
+    }
+
     /**
      * Executes a command and returns the complete result.
      */
     public Mono<CommandExecution> executeCommand(String command, String workingDirectory, Duration timeout) {
         return Mono.fromCallable(() -> {
-            validateCommand(command);
-            
             long startTime = System.currentTimeMillis();
             
             ProcessBuilder processBuilder = createProcessBuilder(command, workingDirectory);
@@ -114,8 +119,6 @@ public class CommandExecutionService {
     public Flux<String> executeCommandStream(String command, String workingDirectory, boolean includeStderr) {
         return Flux.create(sink -> {
             try {
-                validateCommand(command);
-                
                 ProcessBuilder processBuilder = createProcessBuilder(command, workingDirectory);
                 Process process = processBuilder.start();
                 
@@ -175,83 +178,122 @@ public class CommandExecutionService {
     }
     
     /**
-     * Creates a ProcessBuilder for the given command and working directory.
-     */
-    private ProcessBuilder createProcessBuilder(String command, String workingDirectory) {
-        ProcessBuilder processBuilder;
-        
-        // Determine if we're on Windows or Unix-like system
-        String os = System.getProperty("os.name").toLowerCase();
-        if (os.contains("win")) {
-            // Windows
-            processBuilder = new ProcessBuilder("cmd.exe", "/c", command);
-        } else {
-            // Unix-like systems (Linux, macOS)
-            processBuilder = new ProcessBuilder("/bin/sh", "-c", command);
-        }
-        
-        // Set working directory if specified
-        if (workingDirectory != null && !workingDirectory.trim().isEmpty()) {
-            processBuilder.directory(new java.io.File(workingDirectory));
-        }
-        
-        // Merge stderr into stdout for simpler handling in some cases
-        // processBuilder.redirectErrorStream(true);
-        
-        return processBuilder;
-    }
-    
-    /**
-     * Validates commands for basic security.
-     * This is a simple whitelist/blacklist approach - in production, you'd want more sophisticated security.
-     */
-    private void validateCommand(String command) {
-        if (command == null || command.trim().isEmpty()) {
-            throw new RuntimeException("Command cannot be null or empty");
-        }
-        
-        String lowerCommand = command.toLowerCase().trim();
-        
-        // Check for dangerous commands
-        for (String dangerous : DANGEROUS_COMMANDS) {
-            if (lowerCommand.startsWith(dangerous + " ") || lowerCommand.equals(dangerous)) {
-                throw new RuntimeException("Dangerous command not allowed: " + dangerous);
-            }
-        }
-        
-        // Additional security checks
-        if (lowerCommand.contains("sudo") || lowerCommand.contains("su ")) {
-            throw new RuntimeException("Privilege escalation commands not allowed");
-        }
-        
-        if (lowerCommand.contains(">/dev/") || lowerCommand.contains(">/proc/")) {
-            throw new RuntimeException("Writing to system devices not allowed");
-        }
-        
-        logger.info("Executing command: {}", command);
-    }
-    
-    /**
-     * Gets information about the current system.
+     * Collects basic system info using allowlisted commands only (each exec'd directly, no shell).
+     * Commands that are not on the allowlist are refused like any other.
      */
     public Mono<CommandExecution> getSystemInfo() {
-        String os = System.getProperty("os.name");
-        if (os.toLowerCase().contains("win")) {
+        if (System.getProperty("os.name").toLowerCase().contains("win")) {
             return executeCommand("systeminfo", null);
-        } else {
-            return executeCommand("uname -a && uptime && whoami", null);
         }
+        return executeCommand("uname -a", null)
+            .flatMap(u -> executeCommand("uptime", null).map(t -> combine("uname -a; uptime", u, t)));
     }
-    
+
     /**
-     * Lists running processes.
+     * Lists running processes. Requires {@code ps} (or {@code tasklist} on Windows) to be allowlisted.
      */
     public Mono<CommandExecution> listProcesses() {
-        String os = System.getProperty("os.name");
-        if (os.toLowerCase().contains("win")) {
+        if (System.getProperty("os.name").toLowerCase().contains("win")) {
             return executeCommand("tasklist", null);
-        } else {
-            return executeCommand("ps aux", null);
+        }
+        return executeCommand("ps aux", null);
+    }
+
+    private static CommandExecution combine(String label, CommandExecution a, CommandExecution b) {
+        return new CommandExecution(label, b.getExitCode() != 0 ? b.getExitCode() : a.getExitCode(),
+            a.getStdout() + "\n" + b.getStdout(), (a.getStderr() + "\n" + b.getStderr()).trim(),
+            a.getExecutionTimeMs() + b.getExecutionTimeMs());
+    }
+
+    /**
+     * Builds a ProcessBuilder that execs the allowlisted executable directly with its arguments
+     * (no shell is ever involved) inside a confined working directory.
+     */
+    private ProcessBuilder createProcessBuilder(String command, String workingDirectory) {
+        List<String> argv = parseAndValidate(command);
+        ProcessBuilder processBuilder = new ProcessBuilder(argv);
+        processBuilder.directory(resolveWorkingDirectory(workingDirectory).toFile());
+        return processBuilder;
+    }
+
+    /**
+     * Splits the command on whitespace and checks the executable against the allowlist.
+     * Allowlist entries must be plain, non-exec-capable tools (never interpreters or tools such as
+     * env, find, awk, git, python, sh, xargs, which can run arbitrary programs).
+     * Shell metacharacters have no special meaning: they are passed as plain arguments.
+     */
+    private List<String> parseAndValidate(String command) {
+        if (command == null || command.trim().isEmpty()) {
+            throw new CommandNotAllowedException("Command cannot be null or empty");
+        }
+        List<String> argv = new ArrayList<>(List.of(command.trim().split("\\s+")));
+        String executable = argv.get(0);
+        if (executable.contains("/") || executable.contains("\\")
+                || !security.getAllowedCommands().contains(executable)) {
+            throw new CommandNotAllowedException("Command not allowed: " + executable);
+        }
+        Path root = commandRoot();
+        for (String arg : argv.subList(1, argv.size())) {
+            checkArgumentConfined(arg, root);
+        }
+        logger.info("Executing allowlisted command: {}", executable);
+        return argv;
+    }
+
+    /**
+     * Refuses arguments that could point outside the confined root: absolute or home-relative paths,
+     * parent-directory segments (also inside {@code --opt=value}), and symlinks resolving outside the root.
+     */
+    private void checkArgumentConfined(String arg, Path root) {
+        String value = arg.contains("=") ? arg.substring(arg.indexOf('=') + 1) : arg;
+        for (String candidate : new String[] {arg, value}) {
+            if (candidate.startsWith("/") || candidate.startsWith("\\") || candidate.startsWith("~")
+                    || candidate.matches("^[A-Za-z]:.*")
+                    || List.of(candidate.split("[/\\\\]")).contains("..")) {
+                throw new CommandNotAllowedException("Argument refers to a path outside the allowed root: " + arg);
+            }
+        }
+        if (!arg.startsWith("-")) {
+            try {
+                Path resolved = root.resolve(arg);
+                if (Files.exists(resolved) && !resolved.toRealPath().startsWith(root)) {
+                    throw new CommandNotAllowedException("Argument resolves outside the allowed root: " + arg);
+                }
+            } catch (IOException | java.nio.file.InvalidPathException e) {
+                throw new CommandNotAllowedException("Invalid path argument: " + arg);
+            }
+        }
+    }
+
+    private Path commandRoot() {
+        try {
+            String rootSetting = security.getWorkingDirectoryRoot();
+            return Paths.get(rootSetting.isEmpty() ? System.getProperty("user.dir") : rootSetting).toRealPath();
+        } catch (IOException e) {
+            throw new CommandNotAllowedException("Working directory not available");
+        }
+    }
+
+    private Path resolveWorkingDirectory(String workingDirectory) {
+        try {
+            Path root = commandRoot();
+            if (workingDirectory == null || workingDirectory.trim().isEmpty()) {
+                return root;
+            }
+            Path requested = root.resolve(workingDirectory.trim()).toRealPath();
+            if (!requested.startsWith(root) || !Files.isDirectory(requested)) {
+                throw new CommandNotAllowedException("Working directory outside allowed root");
+            }
+            return requested;
+        } catch (IOException e) {
+            throw new CommandNotAllowedException("Working directory not available");
+        }
+    }
+
+    /** Thrown when a command or working directory is refused by policy. */
+    public static class CommandNotAllowedException extends org.springframework.web.server.ResponseStatusException {
+        public CommandNotAllowedException(String message) {
+            super(org.springframework.http.HttpStatus.FORBIDDEN, message);
         }
     }
 }
