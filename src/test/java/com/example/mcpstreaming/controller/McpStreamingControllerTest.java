@@ -118,7 +118,7 @@ class McpStreamingControllerTest {
             .bodyValue(request)
             .exchange()
             .expectStatus().isOk()
-            .expectHeader().contentType(MediaType.APPLICATION_NDJSON_VALUE);
+            .expectHeader().contentTypeCompatibleWith(MediaType.TEXT_EVENT_STREAM);  // endpoint moved from NDJSON to SSE in ecbdc48 ("fix sse")
     }
     
     @Test
