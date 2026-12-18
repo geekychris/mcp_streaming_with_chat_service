@@ -1,0 +1,10 @@
+# Jenkins pr-check / main build definition.
+# Builds the root Maven project only: compile, OpenAPI source generation and
+# the unit tests in src/test. chat-service/ (missing chat-api.yaml) and the
+# npm UIs are not built.
+version: 1
+image: linux
+jdk: 21
+steps:
+  - name: build-and-test
+    run: mvn -B -ntp verify
